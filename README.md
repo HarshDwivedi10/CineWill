@@ -2,110 +2,144 @@
 
 ## Overview
 
-CineWill is a full-stack movie ticket booking platform developed using **Spring Boot, Hibernate JPA, Spring Security, JWT, React, and MySQL**. The application provides a secure and efficient movie booking experience with real-time seat selection, user authentication, and ticket management.
+CineWill is a full-stack movie ticket booking platform developed using **Spring Boot, Spring Security, Hibernate JPA, JWT, React, and MySQL**. It provides a secure and seamless movie booking experience with real-time seat selection, role-based access control, and RESTful APIs.
 
-A key highlight of the project is its **concurrency-safe seat locking mechanism**, which ensures that only one user can reserve a seat at a time, preventing double bookings and maintaining data consistency during high-traffic booking scenarios.
+Unlike a standard movie booking application, CineWill introduces two advanced features:
 
----
+* **Ticket Exchange** – Users can exchange an already booked ticket for another available seat without cancelling the entire booking.
+* **Independent Ticket Cancellation** – In group bookings, users can cancel individual tickets instead of cancelling the complete reservation.
 
-## Features
-
-- Secure user authentication and authorization using Spring Security and JWT
-- Browse movies, theatres, shows, and seat availability
-- Real-time seat selection and ticket booking
-- Concurrency-safe seat locking mechanism to prevent duplicate bookings
-- Individual ticket cancellation
-- Ticket exchange functionality
-- RESTful API architecture
-- Responsive React-based user interface
-- Persistent data management using Hibernate JPA and MySQL
+To ensure data integrity during high-demand booking scenarios, the application implements a **concurrency-safe seat locking mechanism**, preventing multiple users from reserving the same seat simultaneously.
 
 ---
 
-## Technology Stack
+# Features
 
-### Backend
-- Java
-- Spring Boot
-- Spring Security
-- Hibernate JPA
-- JWT Authentication
-- Maven
+### Authentication & Security
 
-### Frontend
-- React
-- JavaScript
-- HTML
-- CSS
-
-### Database
-- MySQL
-
----
-
-## Project Architecture
-
-The application follows a client-server architecture where the React frontend communicates with the Spring Boot backend through REST APIs.
-
-Authentication is implemented using JWT, while Hibernate JPA manages database interactions. The backend incorporates a seat locking strategy to handle concurrent booking requests, ensuring transactional consistency and preventing multiple users from booking the same seat simultaneously.
-
----
-
-## Key Functionalities
-
-### Authentication
-- User registration and login
-- JWT-based authentication
-- Role-based authorization
+* User registration and login
+* JWT-based authentication
+* Spring Security integration
+* Role-based authorization (Admin & User)
+* Protected REST APIs
 
 ### Movie Booking
-- View available movies and show timings
-- Select seats in real time
-- Book movie tickets securely
+
+* Browse movies by city
+* Filter theatres and show timings
+* View real-time seat availability
+* Book movie tickets
+* Interactive seat selection
 
 ### Ticket Management
-- Cancel individual tickets
-- Exchange booked tickets based on availability
 
-### Concurrency Control
-- Seat locking mechanism
-- Prevention of race conditions during booking
-- Consistent booking state across concurrent users
+* Ticket Exchange
+* Independent cancellation of tickets from group bookings
+* Booking history management
+
+### Concurrency Handling
+
+* Seat locking mechanism
+* Prevention of duplicate bookings during concurrent requests
+* Transaction-safe booking operations
+
+### Admin Features
+
+* Manage movies
+* Manage theatres
+* Manage shows
+* Manage seat availability
 
 ---
 
-## Project Structure
+# Technology Stack
 
-```
+## Backend
+
+* Java
+* Spring Boot
+* Spring Security
+* Hibernate JPA
+* JWT Authentication
+* Maven
+
+## Frontend
+
+* React
+* JavaScript
+* HTML
+* CSS
+
+## Database
+
+* MySQL
+
+---
+
+# Project Architecture
+
+CineWill follows a **client-server architecture**, where the React frontend communicates with the Spring Boot backend through RESTful APIs.
+
+Authentication and authorization are handled using **Spring Security and JWT**, while **Hibernate JPA** manages database persistence.
+
+A concurrency-safe **seat locking strategy** ensures that once a user begins booking a seat, it is temporarily reserved, preventing race conditions and double bookings during concurrent booking attempts.
+
+---
+
+# Core Functionalities
+
+### User
+
+* Register and log in
+* Browse movies by city
+* View theatres and available shows
+* Select seats
+* Book movie tickets
+* Exchange booked tickets
+* Cancel individual tickets from group bookings
+* View booking history
+
+### Admin
+
+* Manage movies
+* Manage theatres
+* Schedule shows
+* Manage seat inventory
+
+---
+
+# Project Structure
+
+```text
 backend/
-    ├── controllers/
-    ├── services/
-    ├── repositories/
-    ├── entities/
-    ├── security/
-    ├── dto/
-    └── config/
+├── controllers/
+├── services/
+├── repositories/
+├── entities/
+├── security/
+├── dto/
+└── config/
 
 frontend/
-    ├── src/
-    ├── components/
-    ├── pages/
-    ├── services/
-    └── assets/
+├── src/
+├── components/
+├── pages/
+├── services/
+└── assets/
 ```
 
 ---
 
-## Getting Started
+# Getting Started
 
-### Prerequisites
+## Prerequisites
 
-- Java 17 or later
-- Maven
-- Node.js and npm
-- MySQL
+* Java 17+
+* Maven
+* Node.js & npm
+* MySQL
 
-### Backend Setup
+## Backend
 
 ```bash
 git clone https://github.com/<username>/CineWill.git
@@ -117,7 +151,7 @@ mvn clean install
 mvn spring-boot:run
 ```
 
-### Frontend Setup
+## Frontend
 
 ```bash
 cd frontend
@@ -129,17 +163,18 @@ npm start
 
 ---
 
-## Future Enhancements
+# Future Enhancements
 
-- Online payment gateway integration
-- Email notifications for bookings
-- Movie ratings and reviews
-- Recommendation system
-- Admin dashboard and analytics
-- Booking history and reporting
+* Online payment gateway integration
+* Email notifications
+* Movie ratings and reviews
+* Personalized movie recommendations
+* Admin analytics dashboard
+* Booking reports
+* QR-based ticket verification
 
 ---
 
-## License
+# License
 
 This project was developed for educational and learning purposes.
